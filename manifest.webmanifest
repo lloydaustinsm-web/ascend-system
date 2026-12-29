@@ -1,0 +1,12 @@
+{
+  "name": "Ascend System",
+  "short_name": "Ascend",
+  "description": "A daily workout and dungeon tracker.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#030713",
+  "theme_color": "#08142f",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}

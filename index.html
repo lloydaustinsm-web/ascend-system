@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#08142f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ascend">
+  <title>Ascend System</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">DAILY TRAINING</p>
+        <h1>ASCEND SYSTEM</h1>
+      </div>
+      <button class="icon-btn" id="installBtn" hidden aria-label="Install app">↓</button>
+    </header>
+
+    <section class="view active" id="statusView">
+      <div class="profile-card">
+        <div class="rank-orbit">
+          <span class="rank" id="rank">E</span>
+        </div>
+        <div class="profile-copy">
+          <p id="playerName">Player</p>
+          <h2 id="levelName">Level 1</h2>
+          <div class="xp-row"><span>XP</span><span id="xpText">0 / 100</span></div>
+          <div class="xp-track"><i id="xpBar"></i></div>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <article><span>Streak</span><strong id="streak">0</strong><small>days</small></article>
+        <article><span>Total XP</span><strong id="totalXp">0</strong><small>earned</small></article>
+        <article><span>Quests</span><strong id="questCount">0/4</strong><small>today</small></article>
+      </div>
+
+      <article class="panel">
+        <div class="panel-title"><h2>System message</h2><span class="signal">ACTIVE</span></div>
+        <p id="systemMessage">Today's trials await.</p>
+        <button class="primary" data-nav="quests">Open daily quests</button>
+      </article>
+    </section>
+
+    <section class="view" id="questsView">
+      <div class="section-heading">
+        <div><p class="eyebrow">TODAY</p><h2>Daily quests</h2></div>
+        <span id="todayDate"></span>
+      </div>
+      <div id="questList" class="quest-list"></div>
+      <button class="danger" id="resetToday">Reset today's progress</button>
+    </section>
+
+    <section class="view" id="gatesView">
+      <div class="section-heading">
+        <div><p class="eyebrow">CHALLENGES</p><h2>Dungeons</h2></div>
+      </div>
+      <div class="gate-list" id="gateList"></div>
+    </section>
+
+    <section class="view" id="logView">
+      <div class="section-heading">
+        <div><p class="eyebrow">HISTORY</p><h2>Training log</h2></div>
+      </div>
+      <div class="log-list" id="logList"></div>
+      <article class="panel"><p id="historySummary"></p></article>
+    </section>
+
+    <section class="view" id="setupView">
+      <div class="section-heading">
+        <div><p class="eyebrow">PLAYER</p><h2>Settings</h2></div>
+      </div>
+      <form id="nameForm" class="panel form-panel">
+        <label for="nameInput">Hunter name</label>
+        <div class="input-row"><input id="nameInput" maxlength="24" autocomplete="nickname"><button class="primary">Save</button></div>
+      </form>
+      <article class="panel">
+        <div class="panel-title"><h2>Data</h2></div>
+        <div class="button-row">
+          <button id="exportBtn" class="secondary">Export backup</button>
+          <button id="importBtn" class="secondary">Import backup</button>
+        </div>
+        <input id="backupFile" type="file" accept="application/json" hidden>
+      </article>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Primary navigation">
+    <button class="active" data-nav="status"><span>◉</span><small>Status</small></button>
+    <button data-nav="quests"><span>✓</span><small>Quests</small></button>
+    <button data-nav="gates"><span>◇</span><small>Gates</small></button>
+    <button data-nav="log"><span>▥</span><small>Log</small></button>
+    <button data-nav="setup"><span>⚙</span><small>Setup</small></button>
+  </nav>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
